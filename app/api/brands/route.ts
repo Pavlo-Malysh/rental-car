@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { api } from '../api';
 import { AxiosError } from 'axios';
+import { getMockBrands, isApiUnavailable } from '../fallback';
 
 
 export async function GET() {
@@ -9,6 +10,11 @@ export async function GET() {
 
         return NextResponse.json(response.data);
     } catch (error) {
+        if (isApiUnavailable(error)) {
+            console.warn('External API is unavailable, /api/brands returns mock data');
+            return NextResponse.json(getMockBrands());
+        }
+
         console.error('Error in /api/brands:', error);
 
         return NextResponse.json(

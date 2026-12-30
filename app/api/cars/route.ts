@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { api } from '../api';
 import { AxiosError } from 'axios';
+import { getMockCatalog, isApiUnavailable } from '../fallback';
 
 
 export async function GET(request: NextRequest) {
+    const params: Record<string, string> = {};
+
     try {
         const { searchParams } = new URL(request.url);
-
-        const params: Record<string, string> = {};
 
 
         params.page = searchParams.get('page') || '1';
@@ -31,6 +32,11 @@ export async function GET(request: NextRequest) {
         return NextResponse.json(response.data);
 
     } catch (error) {
+        if (isApiUnavailable(error)) {
+            console.warn('External API is unavailable, /api/cars returns mock data');
+            return NextResponse.json(getMockCatalog(params));
+        }
+
         console.error('Error in /api/cars:', error);
 
         return NextResponse.json(

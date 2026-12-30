@@ -1,27 +1,26 @@
 .boxDetails {
-    display: flex;
-    gap: 72px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
 }
 
 .wrapImg {
     border-radius: 19px;
-    width: 640px;
-    height: 512px;
+    width: 100%;
+    aspect-ratio: 5 / 4;
     overflow: hidden;
+}
+
+.img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .wrapForm {
     border: 1px solid #dadde1;
     border-radius: 10px;
-    padding: 32px;
-    width: 640px;
-
-}
-
-.boxContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
+    padding: 24px 16px;
 }
 
 .title {
@@ -50,8 +49,8 @@
 .subBox {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 8px 16px;
     margin-bottom: 16px;
 }
 
@@ -69,7 +68,7 @@
     font-size: 24px;
     line-height: 1.33333;
     color: #3470ff;
-    margin-bottom: 32px;
+    margin-bottom: 24px;
 }
 
 .text {
@@ -81,7 +80,7 @@
 }
 
 .description {
-    margin-bottom: 68px;
+    margin-bottom: 32px;
 }
 
 .condition {
@@ -103,7 +102,11 @@
 .carInfoList {
     display: flex;
     flex-direction: column;
-    gap: 110px;
+    gap: 32px;
+}
+
+.icon {
+    flex-shrink: 0;
 }
 
 .typeText {
@@ -113,4 +116,73 @@
 
 .typeText::first-letter {
     text-transform: uppercase;
+}
+
+/* Styles for Tablet devices */
+@media only screen and (min-width: 768px) {
+    .boxDetails {
+        gap: 40px;
+    }
+
+    .wrapImg {
+        aspect-ratio: 16 / 10;
+    }
+
+    .wrapForm {
+        padding: 32px;
+    }
+
+    .description {
+        margin-bottom: 40px;
+    }
+
+    .carInfoList {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px 32px;
+    }
+}
+
+/* Styles for small Desktop devices */
+@media only screen and (min-width: 1024px) {
+    .boxDetails {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        align-items: start;
+        gap: 40px 48px;
+    }
+
+    .wrapImg {
+        aspect-ratio: 5 / 4;
+    }
+
+    .boxDetailsItem {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+
+    .carInfoList {
+        display: flex;
+        gap: 48px;
+    }
+}
+
+/* Styles for Desktop devices */
+@media only screen and (min-width: 1440px) {
+    .boxDetails {
+        grid-template-columns: 640px minmax(0, 1fr);
+        gap: 40px 72px;
+    }
+
+    .price {
+        margin-bottom: 32px;
+    }
+
+    .description {
+        margin-bottom: 68px;
+    }
+
+    .carInfoList {
+        gap: 110px;
+    }
 }

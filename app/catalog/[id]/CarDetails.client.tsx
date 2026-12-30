@@ -12,13 +12,8 @@ const CarDetailsClient = ({ car }: Props) => {
 
     return (
         <div className={`container ${css.boxDetails}`}>
-            <div className={`${css.boxContainer}`}>
-                <div className={css.wrapImg}>
-                    <Image className={css.img} src={car.img} alt={`${car.brand}`} width={640} height={512} />
-                </div>
-                <div className={css.wrapForm}>
-                    <BookingForm />
-                </div>
+            <div className={css.wrapImg}>
+                <Image className={css.img} src={car.img} alt={`${car.brand} ${car.model}`} width={640} height={512} priority />
             </div>
             <div className={`${css.boxDetailsItem}`}>
                 <h2 className={css.title}>{`${car.brand} ${car.model}, ${car.year}`}   <span className={css.carId}>id:{car.id.split("-")[0]}</span></h2>
@@ -81,6 +76,9 @@ const CarDetailsClient = ({ car }: Props) => {
                         </div>)}
                     </li>
                 </ul>
+            </div>
+            <div className={css.wrapForm}>
+                <BookingForm />
             </div>
         </div>
     )

@@ -1,21 +1,36 @@
 .carsList {
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    margin-bottom: 48px;
+}
 
-    gap: 32px 0;
-    margin-bottom: 80px;
+/* Styles for large phones */
+@media only screen and (min-width: 560px) {
+    .carsList {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px 20px;
+    }
 }
 
 /* Styles for Tablet devices */
 @media only screen and (min-width: 768px) {
     .carsList {
-        flex-direction: row;
-        flex-wrap: wrap;
         gap: 48px 32px;
         margin-bottom: 80px;
     }
 }
 
+/* Styles for small Desktop devices */
+@media only screen and (min-width: 1024px) {
+    .carsList {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
 /* Styles for Desktop devices */
-@media only screen and (min-width: 1440px) {}
+@media only screen and (min-width: 1440px) {
+    .carsList {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}

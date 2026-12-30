@@ -1,4 +1,19 @@
 .sectionDetails {
-    margin-top: 84px;
-    margin-bottom: 104px;
+    margin-top: 32px;
+    margin-bottom: 64px;
+}
+
+/* Styles for Tablet devices */
+@media only screen and (min-width: 768px) {
+    .sectionDetails {
+        margin-top: 56px;
+        margin-bottom: 104px;
+    }
+}
+
+/* Styles for Desktop devices */
+@media only screen and (min-width: 1440px) {
+    .sectionDetails {
+        margin-top: 84px;
+    }
 }

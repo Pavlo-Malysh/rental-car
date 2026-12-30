@@ -51,7 +51,7 @@ body {
   margin: 0;
   padding-top: 68px;
   color: var(--text-color);
-  background-color: var(--bg-color);
+  background-color: var(--bg-color, #fff);
   transition:
     background-color 300ms,
     color 300ms;
@@ -115,8 +115,8 @@ img {
 }
 
 .container {
+  width: 100%;
   min-width: 320px;
-  max-width: 375px;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -124,7 +124,6 @@ img {
 /* Styles for Tablet devices */
 @media only screen and (min-width: 768px) {
   .container {
-    max-width: 768px;
     padding: 0 32px;
   }
 }

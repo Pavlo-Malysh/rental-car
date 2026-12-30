@@ -2,7 +2,7 @@
 import { useField } from 'formik';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import './DatePickerField.module.css';
+import css from './DatePickerField.module.css';
 
 interface DatePickerFieldProps {
     name: string;
@@ -22,6 +22,7 @@ const DatePickerField = ({ name, placeholder, className }: DatePickerFieldProps)
             dateFormat="yyyy-MM-dd"
             placeholderText={placeholder}
             className={className}
+            wrapperClassName={css.wrapper}
             minDate={new Date()}
         />
     );
